@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: service-forum
+    # 1. 数据源配置 (连接数据库)
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/forum?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: huihua666  # <--- 请替换为你自己的数据库密码
+
+  # 2. MyBatis-Plus 配置
+  mybatis-plus:
+    configuration:
+      # 开启驼峰命名自动映射 (例如: user_id -> userId)
+      map-underscore-to-camel-case: true
+      # 打印 SQL 日志到控制台 (开发阶段建议开启，方便调试)
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    global-config:
+      db-config:
+        # 主键类型: ASSIGN_ID (雪花算法) 或 AUTO (数据库自增)
+        # 既然你的表设计是 AUTO_INCREMENT，这里建议设为 AUTO
+        id-type: auto
+
+  data:
+    redis:
+      port: 6379
+      host: localhost
+      database: 2
+server:
+  port: 8001
+

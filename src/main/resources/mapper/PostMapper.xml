@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huihua.forum.mapper.PostMapper">
+    <select id="selectPostVOPage" resultType="com.huihua.forum.pojo.post.PostVO">
+        select
+        id,
+        title,
+        content,
+        nickname,
+        create_time as createTime
+        from
+        post
+        <where>
+            <if test="input != null and input != ''">
+                title like concat('%', #{input}, '%')
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+</mapper>
